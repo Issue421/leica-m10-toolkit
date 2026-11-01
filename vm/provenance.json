@@ -1,0 +1,38 @@
+{
+  "schema": "host-simulation-support-provenance/1",
+  "content_scope": "Project-authored host utilities and generated synthetic tests only",
+  "files": [
+    {
+      "path": "row_memory.py",
+      "origin_sha256": "90e336937e0f9e2fb72c9e578cff5481daa160ee6755809a06ab5aeb8ac31fc1",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "trace_stream.py",
+      "origin_sha256": "48186fb540b00804061873f7b2e428cd7c68fe53afbe01a5268ae95403025576",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "test_row_memory.py",
+      "origin_sha256": "748667d1ce84f1c232d8a0e7f8a3c39c9af6c6e04342fd7de345d41a90460b02",
+      "transformation": "retained ten generic method bodies and two helper bodies; reduced imports; omitted all local integration methods",
+      "retained_tests": [
+        "test_exact_last_byte_allowed_and_real_guard_storage_unaddressable",
+        "test_u32_allocation_and_access_wrap_refused",
+        "test_bad_third_plane_refuses_before_first_plane_read",
+        "test_guard_and_body_corruption_are_detected_before_reading",
+        "test_copy_has_actual_unique_rows_and_does_not_alias_sources",
+        "test_small_payload_skips_padding_without_reading_extra_bytes",
+        "test_crop_interval_does_not_include_prior_inspection_reads",
+        "test_integrity_hash_scans_are_counted_separately_from_crop_reads",
+        "test_width_stride_height_budget_and_pointer_fail_before_reads",
+        "test_invalid_types_and_resource_capacity_rejected_without_allocation"
+      ]
+    }
+  ],
+  "dependencies": "Python3.9+ standard library only",
+  "project_license": "MIT proposed for this release",
+  "license_baseline_sha256": "cfb3fa84cf58e74942562120779498149d771fbd2968dcbaa60a882ac8046f8b",
+  "no_vendor_or_recorded_inputs": true,
+  "validation_scope": "Row-model synthetic boundary suite; event digest utility not separately tested by that suite"
+}
